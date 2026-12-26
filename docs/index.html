@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead Air: where a voice agent call goes quiet</title>
+<meta name="description" content="Thirteen scripted calls against the ElevenLabs Python SDK, with every event recorded. Ten go wrong, and a small guard fixes six.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/schibsted-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header>
+  <h1>Where a voice agent call goes quiet</h1>
+  <p class="lead">I ran 13 scripted calls through the ElevenLabs Python SDK <span id="sdk"></span> against a local stand-in for the agent server. <span id="summary"></span></p>
+  <p class="aside">Independent project by Montassar Ben Mesmia, not affiliated with ElevenLabs. No real calls or customer data. <a href="https://github.com/MontassarBenMesmia/dead-air">Code and method on GitHub</a></p>
+</header>
+<main>
+  <section class="calls" aria-labelledby="calls-title">
+    <h2 id="calls-title">Pick a call</h2>
+    <div class="picker">
+      <label for="select" class="small-only">Call</label>
+      <select id="select" class="small-only"></select>
+      <div id="list" class="wide-only"></div>
+    </div>
+    <div class="view" aria-live="polite">
+      <h3 id="title"></h3>
+      <p id="expected"></p>
+      <div class="modes" role="group" aria-label="Client type">
+        <button type="button" data-mode="sync" aria-pressed="true">Conversation</button>
+        <button type="button" data-mode="async" aria-pressed="false">AsyncConversation</button>
+      </div>
+      <div class="pair" id="pair"><p>Loading the recorded calls…</p></div>
+      <p id="reported"></p>
+    </div>
+  </section>
+  <section class="freeze" aria-labelledby="freeze-title">
+    <h2 id="freeze-title">Sometimes the whole process stays on the line</h2>
+    <p id="freeze-text"></p>
+    <div id="freeze-grids"></div>
+    <p>The async client sends a tool's result from the tools' own thread, on a socket that belongs to another event loop. <a href="https://github.com/elevenlabs/elevenlabs-python/pull/967">Pull request 967</a>, by another contributor, already describes that cause and proposes a fix. Until it is merged, giving <code>ClientTools</code> the conversation's loop avoids it.</p>
+  </section>
+  <section class="use" aria-labelledby="use-title">
+    <h2 id="use-title">Using the guard</h2>
+<pre tabindex="0"><code>tools = GuardedClientTools(asyncio.get_running_loop(), timeout=20)
+tools.register("invoice", get_invoice)
+
+conversation = AsyncConversation(
+    client, agent_id, requires_auth=True,
+    client_tools=tools,
+    callback_user_transcript=keep_call_alive(save_transcript),
+)</code></pre>
+    <p>For the synchronous <code>Conversation</code>, leave the loop out. A tool that passes its time limit is reported to the agent but its thread keeps running, because Python cannot stop it. The other four failures sit inside the SDK, where a guard cannot reach them.</p>
+  </section>
+</main>
+</body>
+</html>

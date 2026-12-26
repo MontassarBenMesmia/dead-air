@@ -1,0 +1,23 @@
+{
+ "sdk": "2.86.0",
+ "python": "3.12.6",
+ "system": "Windows",
+ "limit_s": 20,
+ "counts": {
+  "sdk": {
+   "finished": 166,
+   "frozen": 34,
+   "error": 0
+  },
+  "sdk with the conversation's loop": {
+   "finished": 200,
+   "frozen": 0,
+   "error": 0
+  },
+  "guard with the conversation's loop": {
+   "finished": 200,
+   "frozen": 0,
+   "error": 0
+  }
+ }
+}

@@ -1,0 +1,1246 @@
+{
+ "sdk": "2.86.0",
+ "scenarios": [
+  {
+   "id": "plain-turn",
+   "title": "An ordinary turn",
+   "expected": "The caller hears both sentences.",
+   "control": true,
+   "reported": null,
+   "runs": {
+    "sdk-sync": {
+     "ok": true,
+     "trace": [
+      [
+       0.27,
+       "agent",
+       "speaks",
+       "Hello."
+      ],
+      [
+       0.27,
+       "caller",
+       "hears",
+       "Hello."
+      ],
+      [
+       0.31,
+       "agent",
+       "transcript",
+       "Hi"
+      ],
+      [
+       0.38,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ],
+      [
+       0.38,
+       "caller",
+       "hears",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": true,
+     "trace": [
+      [
+       0.23,
+       "agent",
+       "speaks",
+       "Hello."
+      ],
+      [
+       0.23,
+       "caller",
+       "hears",
+       "Hello."
+      ],
+      [
+       0.28,
+       "agent",
+       "transcript",
+       "Hi"
+      ],
+      [
+       0.33,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ],
+      [
+       0.33,
+       "caller",
+       "hears",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "speaks",
+       "Hello."
+      ],
+      [
+       0.22,
+       "caller",
+       "hears",
+       "Hello."
+      ],
+      [
+       0.27,
+       "agent",
+       "transcript",
+       "Hi"
+      ],
+      [
+       0.33,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ],
+      [
+       0.33,
+       "caller",
+       "hears",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "speaks",
+       "Hello."
+      ],
+      [
+       0.23,
+       "caller",
+       "hears",
+       "Hello."
+      ],
+      [
+       0.28,
+       "agent",
+       "transcript",
+       "Hi"
+      ],
+      [
+       0.33,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ],
+      [
+       0.33,
+       "caller",
+       "hears",
+       "Is there anything else?"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "text-result",
+   "title": "A tool returns text",
+   "expected": "The agent gets that text.",
+   "control": true,
+   "reported": null,
+   "runs": {
+    "sdk-sync": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "balance"
+      ],
+      [
+       0.22,
+       "app",
+       "answers id call_1",
+       "42.10 euros"
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "balance"
+      ],
+      [
+       0.22,
+       "app",
+       "answers id call_1",
+       "42.10 euros"
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": true,
+     "trace": [
+      [
+       0.24,
+       "agent",
+       "calls a tool, id call_1",
+       "balance"
+      ],
+      [
+       0.24,
+       "app",
+       "answers id call_1",
+       "42.10 euros"
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "balance"
+      ],
+      [
+       0.22,
+       "app",
+       "answers id call_1",
+       "42.10 euros"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "old-audio",
+   "title": "Leftover audio after an interruption",
+   "expected": "The caller does not hear the old sentence.",
+   "control": true,
+   "reported": null,
+   "runs": {
+    "sdk-sync": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "interruption",
+       ""
+      ],
+      [
+       0.27,
+       "agent",
+       "speaks",
+       "Old sentence."
+      ],
+      [
+       0.33,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ],
+      [
+       0.33,
+       "caller",
+       "hears",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "interruption",
+       ""
+      ],
+      [
+       0.27,
+       "agent",
+       "speaks",
+       "Old sentence."
+      ],
+      [
+       0.31,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ],
+      [
+       0.31,
+       "caller",
+       "hears",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": true,
+     "trace": [
+      [
+       0.23,
+       "agent",
+       "interruption",
+       ""
+      ],
+      [
+       0.28,
+       "agent",
+       "speaks",
+       "Old sentence."
+      ],
+      [
+       0.33,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ],
+      [
+       0.33,
+       "caller",
+       "hears",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "interruption",
+       ""
+      ],
+      [
+       0.27,
+       "agent",
+       "speaks",
+       "Old sentence."
+      ],
+      [
+       0.33,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ],
+      [
+       0.33,
+       "caller",
+       "hears",
+       "Is there anything else?"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "decimal-date",
+   "title": "A tool returns a Decimal and a datetime",
+   "expected": "The agent gets the values.",
+   "control": false,
+   "reported": null,
+   "runs": {
+    "sdk-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "invoice"
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "invoice"
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "invoice"
+      ],
+      [
+       0.22,
+       "app",
+       "answers id call_1",
+       "{\"due\": \"2027-01-04T09:00:00\", \"total\": \"42.10\"}"
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": true,
+     "trace": [
+      [
+       0.25,
+       "agent",
+       "calls a tool, id call_1",
+       "invoice"
+      ],
+      [
+       0.25,
+       "app",
+       "answers id call_1",
+       "{\"due\": \"2027-01-04T09:00:00\", \"total\": \"42.10\"}"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "zero",
+   "title": "A tool returns 0",
+   "expected": "The agent gets 0.",
+   "control": false,
+   "reported": "https://github.com/elevenlabs/elevenlabs-python/pull/883",
+   "runs": {
+    "sdk-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.23,
+       "agent",
+       "calls a tool, id call_1",
+       "seats_left"
+      ],
+      [
+       0.23,
+       "app",
+       "answers id call_1",
+       "Client tool: seats_left called successfully."
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "seats_left"
+      ],
+      [
+       0.22,
+       "app",
+       "answers id call_1",
+       "Client tool: seats_left called successfully."
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": true,
+     "trace": [
+      [
+       0.25,
+       "agent",
+       "calls a tool, id call_1",
+       "seats_left"
+      ],
+      [
+       0.25,
+       "app",
+       "answers id call_1",
+       "0"
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "seats_left"
+      ],
+      [
+       0.22,
+       "app",
+       "answers id call_1",
+       "0"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "empty-list",
+   "title": "A tool finds nothing and returns []",
+   "expected": "The agent gets an empty list.",
+   "control": false,
+   "reported": "https://github.com/elevenlabs/elevenlabs-python/pull/883",
+   "runs": {
+    "sdk-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.23,
+       "agent",
+       "calls a tool, id call_1",
+       "find_bookings"
+      ],
+      [
+       0.23,
+       "app",
+       "answers id call_1",
+       "Client tool: find_bookings called successfully."
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.23,
+       "agent",
+       "calls a tool, id call_1",
+       "find_bookings"
+      ],
+      [
+       0.23,
+       "app",
+       "answers id call_1",
+       "Client tool: find_bookings called successfully."
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "find_bookings"
+      ],
+      [
+       0.22,
+       "app",
+       "answers id call_1",
+       "[]"
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "find_bookings"
+      ],
+      [
+       0.22,
+       "app",
+       "answers id call_1",
+       "[]"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "private-error",
+   "title": "A tool fails with a private message",
+   "expected": "The agent learns it failed, without the message.",
+   "control": false,
+   "reported": "https://elevenlabs.io/docs/eleven-agents/customization/tools/client-tools",
+   "runs": {
+    "sdk-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.23,
+       "agent",
+       "calls a tool, id call_1",
+       "refund"
+      ],
+      [
+       0.23,
+       "app",
+       "answers id call_1",
+       "connection to db.internal failed for user billing"
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "refund"
+      ],
+      [
+       0.22,
+       "app",
+       "answers id call_1",
+       "connection to db.internal failed for user billing"
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": true,
+     "trace": [
+      [
+       0.2,
+       "agent",
+       "calls a tool, id call_1",
+       "refund"
+      ],
+      [
+       0.22,
+       "app",
+       "answers id call_1",
+       "The tool failed."
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "refund"
+      ],
+      [
+       0.22,
+       "app",
+       "answers id call_1",
+       "The tool failed."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "stuck-tool",
+   "title": "A tool never finishes",
+   "expected": "The agent is told within the time limit.",
+   "control": false,
+   "reported": null,
+   "runs": {
+    "sdk-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "lookup"
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "lookup"
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": true,
+     "trace": [
+      [
+       0.23,
+       "agent",
+       "calls a tool, id call_1",
+       "lookup"
+      ],
+      [
+       0.55,
+       "app",
+       "answers id call_1",
+       "The tool did not finish in time. It may still complete, so check before repeating it."
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": true,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "lookup"
+      ],
+      [
+       0.55,
+       "app",
+       "answers id call_1",
+       "The tool did not finish in time. It may still complete, so check before repeating it."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "callback-error",
+   "title": "The app's transcript handler raises",
+   "expected": "The call continues.",
+   "control": false,
+   "reported": null,
+   "runs": {
+    "sdk-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.2,
+       "agent",
+       "speaks",
+       "Hello."
+      ],
+      [
+       0.2,
+       "caller",
+       "hears",
+       "Hello."
+      ],
+      [
+       0.26,
+       "agent",
+       "transcript",
+       "Hi"
+      ],
+      [
+       0.26,
+       "app",
+       "call ended",
+       "disk full"
+      ],
+      [
+       0.31,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "speaks",
+       "Hello."
+      ],
+      [
+       0.22,
+       "caller",
+       "hears",
+       "Hello."
+      ],
+      [
+       0.27,
+       "agent",
+       "transcript",
+       "Hi"
+      ],
+      [
+       0.27,
+       "app",
+       "call ended",
+       "disk full"
+      ],
+      [
+       0.31,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": true,
+     "trace": [
+      [
+       0.25,
+       "agent",
+       "speaks",
+       "Hello."
+      ],
+      [
+       0.25,
+       "caller",
+       "hears",
+       "Hello."
+      ],
+      [
+       0.3,
+       "agent",
+       "transcript",
+       "Hi"
+      ],
+      [
+       0.36,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ],
+      [
+       0.36,
+       "caller",
+       "hears",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": true,
+     "trace": [
+      [
+       0.2,
+       "agent",
+       "speaks",
+       "Hello."
+      ],
+      [
+       0.2,
+       "caller",
+       "hears",
+       "Hello."
+      ],
+      [
+       0.25,
+       "agent",
+       "transcript",
+       "Hi"
+      ],
+      [
+       0.31,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ],
+      [
+       0.31,
+       "caller",
+       "hears",
+       "Is there anything else?"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "id-parameter",
+   "title": "A tool has a parameter named tool_call_id",
+   "expected": "The answer goes to the right call.",
+   "control": false,
+   "reported": null,
+   "runs": {
+    "sdk-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.2,
+       "agent",
+       "calls a tool, id call_1",
+       "transcript"
+      ],
+      [
+       0.2,
+       "app",
+       "answers id phone-77",
+       "found"
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.2,
+       "agent",
+       "calls a tool, id call_1",
+       "transcript"
+      ],
+      [
+       0.2,
+       "app",
+       "answers id phone-77",
+       "found"
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.25,
+       "agent",
+       "calls a tool, id call_1",
+       "transcript"
+      ],
+      [
+       0.25,
+       "app",
+       "answers id phone-77",
+       "found"
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "calls a tool, id call_1",
+       "transcript"
+      ],
+      [
+       0.22,
+       "app",
+       "answers id phone-77",
+       "found"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ping",
+   "title": "A ping without the optional ping_ms",
+   "expected": "The call continues.",
+   "control": false,
+   "reported": "https://github.com/elevenlabs/elevenlabs-python/pull/895",
+   "runs": {
+    "sdk-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.2,
+       "agent",
+       "ping",
+       ""
+      ],
+      [
+       0.2,
+       "app",
+       "call ended",
+       "'ping_ms'"
+      ],
+      [
+       0.2,
+       "app",
+       "pong",
+       ""
+      ],
+      [
+       0.25,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "ping",
+       ""
+      ],
+      [
+       0.22,
+       "app",
+       "pong",
+       ""
+      ],
+      [
+       0.22,
+       "app",
+       "call ended",
+       "'ping_ms'"
+      ],
+      [
+       0.28,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "ping",
+       ""
+      ],
+      [
+       0.22,
+       "app",
+       "pong",
+       ""
+      ],
+      [
+       0.22,
+       "app",
+       "call ended",
+       "'ping_ms'"
+      ],
+      [
+       0.27,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "ping",
+       ""
+      ],
+      [
+       0.22,
+       "app",
+       "call ended",
+       "'ping_ms'"
+      ],
+      [
+       0.22,
+       "app",
+       "pong",
+       ""
+      ],
+      [
+       0.27,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "same-id",
+   "title": "A reply shares its id with the interruption before it",
+   "expected": "The caller hears the reply.",
+   "control": false,
+   "reported": "https://github.com/elevenlabs/elevenlabs-python/issues/829",
+   "runs": {
+    "sdk-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "interruption",
+       ""
+      ],
+      [
+       0.27,
+       "agent",
+       "speaks",
+       "I see a red cup."
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.2,
+       "agent",
+       "interruption",
+       ""
+      ],
+      [
+       0.27,
+       "agent",
+       "speaks",
+       "I see a red cup."
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.23,
+       "agent",
+       "interruption",
+       ""
+      ],
+      [
+       0.28,
+       "agent",
+       "speaks",
+       "I see a red cup."
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "interruption",
+       ""
+      ],
+      [
+       0.28,
+       "agent",
+       "speaks",
+       "I see a red cup."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "null-frame",
+   "title": "A frame that is valid JSON but not an object",
+   "expected": "The call continues.",
+   "control": false,
+   "reported": null,
+   "runs": {
+    "sdk-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "raw frame",
+       "null"
+      ],
+      [
+       0.22,
+       "app",
+       "call ended",
+       "'NoneType' object is not subscriptable"
+      ],
+      [
+       0.27,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "sdk-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "raw frame",
+       "null"
+      ],
+      [
+       0.22,
+       "app",
+       "call ended",
+       "'NoneType' object is not subscriptable"
+      ],
+      [
+       0.27,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "guard-sync": {
+     "ok": false,
+     "trace": [
+      [
+       0.22,
+       "agent",
+       "raw frame",
+       "null"
+      ],
+      [
+       0.22,
+       "app",
+       "call ended",
+       "'NoneType' object is not subscriptable"
+      ],
+      [
+       0.27,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ]
+     ]
+    },
+    "guard-async": {
+     "ok": false,
+     "trace": [
+      [
+       0.2,
+       "agent",
+       "raw frame",
+       "null"
+      ],
+      [
+       0.2,
+       "app",
+       "call ended",
+       "'NoneType' object is not subscriptable"
+      ],
+      [
+       0.27,
+       "agent",
+       "speaks",
+       "Is there anything else?"
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

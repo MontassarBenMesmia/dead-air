@@ -1,0 +1,23 @@
+[project]
+name = "dead-air"
+version = "0.1.0"
+description = "Finds the ways a voice agent call can go quiet in the ElevenLabs Python SDK, and guards against six of them."
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["elevenlabs==2.86.0"]
+
+[dependency-groups]
+dev = ["mypy==2.5.0", "pytest==9.2.0", "ruff==0.17.8"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["dead_air"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

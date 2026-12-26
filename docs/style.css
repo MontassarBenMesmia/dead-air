@@ -1,0 +1,61 @@
+@font-face { font-family: Schibsted; src: url(fonts/schibsted-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Schibsted; src: url(fonts/schibsted-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  --paper: #eaf0f3; --sheet: #ffffff; --ink: #13253a; --soft: #4b6075; --line: #c3d0d9;
+  --voice: #0d6b66; --voice-pale: #d3ebe7; --lost: #b3361b; --lost-pale: #fbe6df;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 Schibsted, "Segoe UI", sans-serif; }
+header, main { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 72px; padding-bottom: 48px; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 24px; max-width: 17ch; }
+h2 { font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 16px; }
+h3 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 4px; }
+h1, h2, h3, button, strong { font-weight: 600; }
+p { margin: 0 0 16px; max-width: 66ch; }
+.lead { font-size: 1.25rem; line-height: 1.45; }
+.aside { color: var(--soft); font-size: 1rem; }
+a { color: var(--voice); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--voice); outline-offset: 2px; }
+.small-only { display: none; }
+
+.calls { display: grid; grid-template-columns: 300px 1fr; column-gap: 40px; background: var(--sheet); padding: 32px; border-radius: 6px; }
+.calls h2 { grid-column: 1 / -1; }
+.group { margin: 0 0 20px; }
+.group p { margin: 0 0 4px; color: var(--soft); font-size: 0.95rem; }
+.group button { display: block; width: 100%; text-align: left; padding: 8px 12px; margin: 0; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; line-height: 1.3; cursor: pointer; }
+.group button:hover { background: var(--paper); }
+.group button[aria-current="true"] { background: var(--ink); color: #fff; }
+#expected { color: var(--soft); }
+.modes { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 24px; }
+.modes button { border: 0; background: none; color: var(--soft); font: inherit; padding: 8px 14px; cursor: pointer; }
+.modes button[aria-pressed="true"] { background: var(--voice-pale); color: var(--ink); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; min-height: 240px; align-items: start; }
+.pair h4 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 600; }
+.pair h4 span { font-weight: 400; color: var(--voice); }
+.pair h4 .bad { color: var(--lost); }
+.lanes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lanes li { display: grid; grid-template-columns: 3.2em 1fr; gap: 10px; align-items: baseline; font-size: 0.97rem; line-height: 1.35; }
+.lanes time { color: var(--soft); font-variant-numeric: tabular-nums; text-align: right; }
+.bubble { padding: 8px 12px; border-radius: 4px; background: var(--paper); overflow-wrap: anywhere; }
+.bubble b { display: block; font-weight: 400; font-size: 0.9rem; color: var(--soft); }
+.caller .bubble { background: var(--voice-pale); }
+.ended .bubble { background: var(--lost-pale); }
+.missing .bubble { background: none; border: 2px dashed var(--lost); color: var(--lost); min-height: 72px; }
+.missing .bubble b { color: var(--lost); }
+#reported { margin: 24px 0 0; font-size: 1rem; }
+
+.freeze, .use { padding: 72px 32px 0; }
+.use { padding-bottom: 88px; }
+.grid-row { margin: 0 0 24px; }
+.grid-row p { margin: 0 0 8px; }
+.cells { display: grid; grid-template-columns: repeat(50, 1fr); gap: 3px; max-width: 900px; }
+.cells i { aspect-ratio: 1; background: #a9c9c6; border-radius: 1px; }
+.cells i.frozen { background: var(--lost); }
+pre { background: var(--ink); color: #eaf0f3; padding: 20px 24px; border-radius: 6px; overflow-x: auto; max-width: 760px; font-size: 0.95rem; line-height: 1.55; }
+
+@media (max-width: 960px) { .calls { grid-template-columns: 1fr; } .wide-only { display: none; } .small-only { display: block; }
+  .picker { margin-bottom: 24px; } select { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--soft); border-radius: 4px; background: #fff; color: inherit; } }
+@media (max-width: 640px) { header { padding-top: 40px; padding-bottom: 32px; } header, main { padding-left: 16px; padding-right: 16px; }
+  .calls { padding: 24px 16px; margin: 0 -8px; } .pair { grid-template-columns: 1fr; } .freeze, .use { padding-left: 0; padding-right: 0; }
+  .cells { grid-template-columns: repeat(25, 1fr); } }
